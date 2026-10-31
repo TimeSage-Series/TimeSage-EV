@@ -14,6 +14,8 @@
 
 **[<a href="https://arxiv.org/abs/2608.14270">Paper Page</a>]** 
 **[<a href="https://timesage-series.github.io/TimeSage-EV/">Website</a>]** 
+**[<a href="https://huggingface.co/datasets/TimeSage-Series/TimeSage-EV">Dataset</a>]**
+**[<a href="https://mp.weixin.qq.com/s/ro91lBP_n3En1x_BIzOVQA">中文解读</a>]**
 
 </div>
 
