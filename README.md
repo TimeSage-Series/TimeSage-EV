@@ -49,6 +49,25 @@ The run lands in `exp/<target>/<lm_model>/easy/noaa_cpc_ao_monthly_phase/2024-05
 with the agent's answer, its full trace and the score. Drop the scenario and
 period and use `evsandbox sweep --config …` for a whole tier.
 
+## Evaluate with elliot-cli
+
+To benchmark a model on the whole tier, use
+[elliot-cli](https://github.com/elliot-project/elliot-cli). One command runs
+all scenarios as parallel SLURM jobs, serves the model and the judge with
+vLLM, and collects the scores into one table next to your other benchmarks.
+
+```bash
+git clone https://github.com/TimeSage-Series/TimeSage-EV /path/to/TimeSage-EV
+cd /path/to/TimeSage-EV && uv sync
+
+export TIMESAGE_EV_DIR=/path/to/TimeSage-EV
+export TIMESAGE_EV_JUDGE_MODEL=Qwen/Qwen3-32B   # required
+
+oellm-eval schedule --models /path/to/model \
+    --task-groups timeseries-timesage-ev --venv-path /path/to/.venv
+oellm-eval collect /path/to/eval-output-dir --check
+```
+
 ## Further Documentation
 
 - [Installation](docs/installation.md) — uv and pip setups, optional extras, the scenario corpus, bubblewrap
